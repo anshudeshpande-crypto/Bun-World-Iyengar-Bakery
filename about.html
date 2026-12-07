@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Bun World Iyengar Bakery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-strip">Fresh Out of the Oven Daily in Malleshwaram • <span>Open All Days: 7:30 AM – 10:00 PM</span></div>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-box">
+        <img src="logo.jpeg" alt="Bun World Logo" />
+        <div>
+          <div class="brand-title brand-font">Bun World</div>
+          <div class="brand-sub">An Iyengar Bakery</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About Us</a></li>
+        <li><a href="menu.html">Full Menu</a></li>
+        <li><a href="bulk-orders.html">Custom & Bulk</a></li>
+        <li><a href="order-online.html">Order Online</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCart()">🧺 Basket <span class="cart-badge">0</span></button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Our Malleshwaram Story</h1>
+      <p>Three decades of warm ovens, authentic Iyengar recipes, and neighborhood hospitality on 8th Main Road.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2" style="align-items:center;">
+      <div>
+        <span class="pill-tag">Since 1995</span>
+        <h2 style="font-size:2rem; margin-bottom:14px;">A Beloved Corner of Old Bengaluru</h2>
+        <p style="color:var(--text-muted); margin-bottom:14px;">
+          Located right opposite St. Peter’s Pontifical Seminary on 8th Main Road, Malleshwaram, <strong>Bun World Iyengar Bakery</strong> started with a simple promise: bake fresh, honest, pocket-friendly treats every single morning.
+        </p>
+        <p style="color:var(--text-muted); margin-bottom:20px;">
+          Whether it is students grabbing a ₹20 Masala Bun between lectures, families picking up Sunday Honey Cake and Khara Biscuits, or regulars stopping by for our evening grilled sandwiches and cold coffee, every batch is crafted with time-tested Iyengar baking traditions.
+        </p>
+        <a href="menu.html" class="btn btn-primary">Explore Our Full Menu</a>
+      </div>
+
+      <div class="form-card" style="text-align:center;">
+        <img src="logo.jpeg" alt="Bun World Emblem" style="width:190px; margin:0 auto 16px; border-radius:14px;" />
+        <h3>Why Locals Love Bun World</h3>
+        <ul style="text-align:left; margin-top:14px; color:var(--text-muted); display:grid; gap:10px; list-style:none;">
+          <li>✅ <strong>Baked Fresh Twice Daily:</strong> Morning & evening hot oven batches.</li>
+          <li>✅ <strong>Eggless Friendly:</strong> Dedicated 100% eggless cakes, biscuits, cupcakes & eggless mayonnaise.</li>
+          <li>✅ <strong>Honest Pricing:</strong> Everyday snacks starting at just ₹15–₹35.</li>
+          <li>✅ <strong>Custom & Event Ready:</strong> Bulk orders for college fests, birthdays & office meets.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-bottom">
+      <p>© 2026 Bun World Iyengar Bakery, Malleshwaram, Bengaluru.</p>
+      <p class="project-credit">Designed for Web Development Final Project</p>
+    </div>
+  </footer>
+
+  <!-- Shared Cart Drawer & Modal -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>🧺 Your Pre-Order Basket</h3>
+      <button class="close-drawer" onclick="closeCart()">×</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="form-group" style="margin-bottom:10px;"><input type="text" id="preorderName" placeholder="Your Name (e.g., Anshu)" /></div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <select id="preorderTime">
+          <option value="In 20 Minutes">Pickup: In 20 Minutes</option>
+          <option value="In 45 Minutes">Pickup: In 45 Minutes</option>
+          <option value="Evening Tea Time (5:00 PM)">Pickup: Evening Tea Time (5:00 PM)</option>
+        </select>
+      </div>
+      <div class="total-line"><span>Total Amount:</span><span id="cartTotalAmount">₹0</span></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="placePreOrder()">Confirm Store Pre-Order</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-icon">✓</div>
+      <h3 id="modalTitle" style="font-size:1.55rem; margin-bottom:8px;"></h3>
+      <p id="modalMessage" style="color:var(--text-muted); font-size:0.95rem;"></p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
