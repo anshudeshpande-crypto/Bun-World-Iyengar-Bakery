@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online (Swiggy & Zomato) | Bun World Iyengar Bakery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="top-strip">Fresh Out of the Oven Daily in Malleshwaram • <span>Open All Days: 7:30 AM – 10:00 PM</span></div>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand-box">
+        <img src="logo.jpeg" alt="Bun World Logo" />
+        <div>
+          <div class="brand-title brand-font">Bun World</div>
+          <div class="brand-sub">An Iyengar Bakery</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="menu.html">Full Menu</a></li>
+        <li><a href="bulk-orders.html">Custom & Bulk</a></li>
+        <li><a href="order-online.html" class="active">Order Online</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="cart-btn" onclick="openCart()">🧺 Basket <span class="cart-badge">0</span></button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Order Hot Bakery Treats to Your Doorstep</h1>
+      <p>Tap any delivery partner icon below to jump straight to our official Malleshwaram store page, or pre-order for counter pickup!</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      <!-- Swiggy Direct Card -->
+      <div class="feature-card" style="text-align:center; border-color:#FC8019;">
+        <div class="icon-bubble" style="margin:0 auto 16px; background:#FFF0E5; color:#FC8019; font-weight:800;">S</div>
+        <h3>Order via Swiggy</h3>
+        <p style="margin-bottom:20px;">Fast doorstep delivery across Malleshwaram, Rajajinagar, Sadashivanagar & Yeshwanthpur.</p>
+        <a href="https://www.swiggy.com/city/bangalore/bun-world-iyengar-bakery-8th-mian-road-malleshwaram-rest556144" target="_blank" rel="noopener" class="btn" style="background:#FC8019; color:#FFF; width:100%;">
+          Open Swiggy Store →
+        </a>
+      </div>
+
+      <!-- Zomato Direct Card -->
+      <div class="feature-card" style="text-align:center; border-color:#E23744;">
+        <div class="icon-bubble" style="margin:0 auto 16px; background:#FDEBED; color:#E23744; font-weight:800;">Z</div>
+        <h3>Order via Zomato</h3>
+        <p style="margin-bottom:20px;">Browse ratings, live menu availability, and order fresh puffs, buns, and cakes on Zomato.</p>
+        <a href="https://www.zomato.com/bangalore/bun-world-malleshwaram" target="_blank" rel="noopener" class="btn" style="background:#E23744; color:#FFF; width:100%;">
+          Open Zomato Store →
+        </a>
+      </div>
+
+      <!-- Store Pre-Order Pickup Card -->
+      <div class="feature-card" style="text-align:center;">
+        <div class="icon-bubble" style="margin:0 auto 16px;">🧺</div>
+        <h3>Direct Store Pre-Order</h3>
+        <p style="margin-bottom:20px;">Skip the evening queue! Add items to your basket on our site and pick them up fresh at zero delivery fee.</p>
+        <a href="menu.html" class="btn btn-primary" style="width:100%;">
+          Build Pickup Basket →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-bottom">
+      <p>© 2026 Bun World Iyengar Bakery, Malleshwaram, Bengaluru.</p>
+      <p class="project-credit">Designed for Web Development Final Project</p>
+    </div>
+  </footer>
+
+  <!-- Shared Cart Drawer & Modal -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>🧺 Your Pre-Order Basket</h3>
+      <button class="close-drawer" onclick="closeCart()">×</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-foot">
+      <div class="form-group" style="margin-bottom:10px;"><input type="text" id="preorderName" placeholder="Your Name (e.g., Anshu)" /></div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <select id="preorderTime">
+          <option value="In 20 Minutes">Pickup: In 20 Minutes</option>
+          <option value="In 45 Minutes">Pickup: In 45 Minutes</option>
+          <option value="Evening Tea Time (5:00 PM)">Pickup: Evening Tea Time (5:00 PM)</option>
+        </select>
+      </div>
+      <div class="total-line"><span>Total Amount:</span><span id="cartTotalAmount">₹0</span></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="placePreOrder()">Confirm Store Pre-Order</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <div class="modal-icon">✓</div>
+      <h3 id="modalTitle" style="font-size:1.55rem; margin-bottom:8px;"></h3>
+      <p id="modalMessage" style="color:var(--text-muted); font-size:0.95rem;"></p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
